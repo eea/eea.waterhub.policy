@@ -1,5 +1,6 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
+    xmlns:plone="http://namespaces.plone.org/plone"
     xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     i18n_domain="eea.waterhub.policy"
@@ -8,6 +9,13 @@
   <include package="collective.volto.formsupport" />
 
   <include file="profiles.zcml" />
+
+  <plone:behavior
+      name="waterhub.external_news"
+      title="External news"
+      description="Adds an external news flag and source URL."
+      provides=".news.IExternalNews"
+      />
 
   <browser:page
       name="friendly-captcha-controlpanel"

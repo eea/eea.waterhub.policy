@@ -3,6 +3,7 @@ Changelog
 
 1.7-dev0 - (unreleased)
 ---------------------------
+* Add an external news behavior to News Items.
 
 1.6 - (2026-11-18)
 ---------------------------

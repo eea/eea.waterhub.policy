@@ -58,5 +58,13 @@
       profile="eea.waterhub.policy:default"
       />
 
+  <genericsetup:upgradeStep
+      title="Enable external news"
+      source="1004"
+      destination="1005"
+      handler=".upgrades.enable_external_news"
+      profile="eea.waterhub.policy:default"
+      />
+
 </configure>
 

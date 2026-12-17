@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<object name="News Item" meta_type="Dexterity FTI">
+  <property name="behaviors" purge="false">
+    <element value="waterhub.external_news" />
+  </property>
+</object>

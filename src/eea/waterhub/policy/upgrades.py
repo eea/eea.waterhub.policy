@@ -29,3 +29,8 @@ def install_friendly_captcha(context):
     context.runImportStepFromProfile(
         "profile-eea.waterhub.policy:default", "controlpanel"
     )
+
+
+def enable_external_news(context):
+    """Enable the external news behavior on existing sites."""
+    context.runImportStepFromProfile("profile-eea.waterhub.policy:default", "typeinfo")
