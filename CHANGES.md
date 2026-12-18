@@ -4,6 +4,7 @@ Changelog
 1.7-dev0 - (unreleased)
 ---------------------------
 * Add an external news behavior to News Items.
+* Update the Betterleaks GitHub Action to v0.3.0 - refs #310349.
 
 1.6 - (2026-11-18)
 ---------------------------
