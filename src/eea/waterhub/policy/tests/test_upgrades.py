@@ -3,6 +3,7 @@
 from unittest.mock import Mock
 
 from eea.waterhub.policy.upgrades import (
+    enable_external_news,
     import_copernicus_taxonomies,
     import_user_profile_taxonomies,
     install_eea_volto_policy,
@@ -56,3 +57,14 @@ def test_install_friendly_captcha_installs_formsupport_and_settings():
         ("profile-eea.waterhub.policy:default", "plone.app.registry"),
         ("profile-eea.waterhub.policy:default", "controlpanel"),
     ]
+
+
+def test_enable_external_news_imports_type_configuration():
+    """The 1004-to-1005 upgrade enables the News Item behavior."""
+    setup_tool = Mock()
+
+    enable_external_news(setup_tool)
+
+    setup_tool.runImportStepFromProfile.assert_called_once_with(
+        "profile-eea.waterhub.policy:default", "typeinfo"
+    )

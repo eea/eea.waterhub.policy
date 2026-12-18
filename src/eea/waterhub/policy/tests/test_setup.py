@@ -71,13 +71,19 @@ class TestSetup:
 
         setup_tool.setLastVersionForProfile(profile, "1001")
         upgrades = setup_tool.listUpgrades(profile, simple=True)
-        setup_tool.setLastVersionForProfile(profile, "1004")
+        setup_tool.setLastVersionForProfile(profile, "1005")
 
-        assert [step.dest for step in upgrades] == [("1002",), ("1003",), ("1004",)]
+        assert [step.dest for step in upgrades] == [
+            ("1002",),
+            ("1003",),
+            ("1004",),
+            ("1005",),
+        ]
         assert [step.title for step in upgrades] == [
             "Import the Copernicus taxonomies",
             "Import the User Profile taxonomies",
             "Install Friendly Captcha form support",
+            "Enable external news",
         ]
 
     def test_user_profile_upgrade_is_available_from_profile_1002(self):
@@ -87,11 +93,20 @@ class TestSetup:
 
         setup_tool.setLastVersionForProfile(profile, "1002")
         upgrades = setup_tool.listUpgrades(profile, simple=True)
-        setup_tool.setLastVersionForProfile(profile, "1004")
+        setup_tool.setLastVersionForProfile(profile, "1005")
 
-        assert [step.dest for step in upgrades] == [("1003",), ("1004",)]
+        assert [step.dest for step in upgrades] == [("1003",), ("1004",), ("1005",)]
         assert upgrades[0].title == "Import the User Profile taxonomies"
         assert upgrades[1].title == "Install Friendly Captcha form support"
+
+    def test_external_news_behavior_is_enabled(self):
+        portal = self.layer["portal"]
+        fti = portal.portal_types["News Item"]
+        assert "waterhub.external_news" in fti.behaviors
+        with api.env.adopt_roles(["Manager"]):
+            news = api.content.create(container=portal, type="News Item", title="News")
+        assert not news.external_news
+        assert news.external_url is None
 
     def test_formsupport_dependency_is_installed(self):
         portal = self.layer["portal"]
